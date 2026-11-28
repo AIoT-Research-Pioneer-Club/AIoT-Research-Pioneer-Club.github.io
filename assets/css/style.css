@@ -71,19 +71,76 @@ a:hover { color: #FF8A8D; }
 .nav a.nav-live { color: var(--accent-hi); }
 
 /* ---------- Hero ---------- */
+/* Mặc định (điện thoại, máy tính bảng dọc): xếp dọc tiêu đề → thông tin → xe */
 .hero {
   position: relative; overflow: hidden; padding: 0;
   background:
-    radial-gradient(ellipse 60% 40% at 50% 22%, rgba(210, 31, 38, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse at 80% 75%, #4A1015 0%, var(--bg) 60%);
+    radial-gradient(ellipse 90% 45% at 0% 0%, #5A0A0E 0%, transparent 70%),
+    #050304;
 }
-.hero-brand { padding-top: 48px; }
-/* logo gốc rộng 790px: không phóng to quá kích thước thật để tránh vỡ ảnh */
-.hero-logo { width: 100%; max-width: 720px; margin: 0 auto; }
-.hero-body {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center; gap: 32px; padding-top: 24px; padding-bottom: 56px;
+.hero-stage {
+  display: flex; flex-direction: column;
+  max-width: 640px; margin: 0 auto; padding: 20px 16px 0;
 }
+.hero-title {
+  width: 100%;
+  /* mờ cả 4 cạnh để ảnh cắt hoà vào nền */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+          mask-composite: intersect;
+}
+.hero-info { padding: 12px 0 0; }
+.hero-car {
+  height: min(32svh, 380px); width: auto; max-width: calc(100% + 16px);
+  align-self: flex-end; margin-right: -16px; margin-top: -12px;
+  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 55% 50%, #000 50%, transparent 100%);
+          mask-image: radial-gradient(ellipse 52% 52% at 55% 50%, #000 50%, transparent 100%);
+}
+
+/* Màn hình ngang đủ rộng: hero vừa đúng 1 màn hình, backdrop 16:10 làm nền.
+   Mọi kích thước trong khung tính theo cqw (= 1% bề rộng backdrop) nên luôn khớp với ảnh. */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero {
+    --header-h: 65px;
+    display: flex; align-items: center; justify-content: center;
+    height: calc(100vh - var(--header-h));
+    height: calc(100svh - var(--header-h));
+    min-height: 500px;
+    background: linear-gradient(90deg, #5A0A0E 0%, #2A0406 18%, #050304 45%, #050304 100%);
+  }
+  .hero-stage {
+    position: relative; display: block; margin: 0; padding: 0; max-width: none;
+    width: min(100%, calc((100svh - var(--header-h)) * 1.6));
+    aspect-ratio: 16 / 10;
+    container-type: inline-size;
+    background: url("../img/backdrop-1600.webp") center / 100% 100% no-repeat;
+    background-image: image-set(url("../img/backdrop-1600.webp") 1x, url("../img/backdrop-2800.webp") 2x);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 95%, transparent 100%);
+  }
+  /* làm tối nhẹ vùng chữ để dễ đọc trên nền đèn hậu xe */
+  .hero-stage::before {
+    content: ""; position: absolute; inset: 40% 40% 0 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+  }
+  .hero-title, .hero-car { display: none; }
+  .hero-info { position: absolute; left: 6%; bottom: 8%; width: 45%; padding: 0; }
+  .hero-info .tag { font-size: max(13px, 1.2cqw); padding: 0.35em 1em; margin-bottom: 0.9cqw; letter-spacing: 0.25em; }
+  .hero .hero-info h1 { font-size: max(34px, 4.6cqw); }
+  .hero-info .hero-date { font-size: max(20px, 2.1cqw); margin-top: 0.6cqw; }
+  .hero-info .hero-lead { font-size: max(15px, 1.2cqw); margin: 1.2cqw 0 2cqw; }
+  .hero-info .btn { font-size: max(15px, 1.2cqw); min-height: max(44px, 3.4cqw); padding: 0 1.6cqw; }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) and (max-height: 640px) {
+  .hero-info .hero-lead { display: none; }
+  .hero-info .hero-date { margin-bottom: 1.6cqw; }
+}
+
 .tag {
   display: inline-block; margin: 0 0 14px; padding: 6px 18px;
   background: var(--accent); border-radius: 4px; color: #FBF4F2;
@@ -102,7 +159,6 @@ a:hover { color: #FF8A8D; }
 }
 .hero-lead { margin: 16px 0 28px; font-size: 18px; color: var(--text); max-width: 34ch; }
 .hero-lead b { color: var(--accent-hi); }
-.hero-car { width: 100%; max-width: 560px; justify-self: end; }
 .btn {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
   padding: 0 24px; border-radius: 6px; border: 0; cursor: pointer;
@@ -281,8 +337,6 @@ tr.flash { background: rgba(255, 74, 79, 0.22); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-body { grid-template-columns: 1fr; padding-bottom: 40px; }
-  .hero-car { justify-self: center; max-width: 440px; }
   .score-grid { grid-template-columns: 1fr; }
   .rules { grid-template-columns: 1fr; }
   .slot { grid-template-columns: 1fr; gap: 8px; }
@@ -298,8 +352,13 @@ tr.flash { background: rgba(255, 74, 79, 0.22); }
   .site-header .container { gap: 4px; padding-top: 8px; padding-bottom: 4px; }
   .nav { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 16px); margin-left: -8px; gap: 0; scrollbar-width: none; }
   .nav a { padding: 8px; font-size: 14px; white-space: nowrap; }
-  .hero-brand { padding-top: 28px; }
-  .hero-body { padding-top: 28px; }
+  .hero-info .tag { font-size: 15px; padding: 4px 14px; margin-bottom: 10px; }
+  .hero .hero-info h1 { font-size: 36px; }
+  .hero-date { font-size: 22px; margin-top: 6px; }
+  .hero-lead { font-size: 15px; margin: 8px 0 16px; }
+  .hero-actions { gap: 10px; flex-wrap: nowrap; }
+  .hero-actions .btn { font-size: 15px; padding: 0 14px; min-height: 44px; white-space: nowrap; }
+  .hide-sm { display: none; }
   .board td.team { min-width: 150px; }
   .board .col-score {
     position: sticky; right: 0; z-index: 1; background: var(--surface);

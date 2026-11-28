@@ -9,7 +9,7 @@ Trang cuộc thi **Jetson AI Racer Challenge – Fall 2026** (FPT University), c
 | `index.html` | Trang chính: hero, bảng xếp hạng, cách tính điểm, lịch thi |
 | `assets/css/style.css` | Màu, font và bố cục theo poster của cuộc thi |
 | `assets/js/leaderboard.js` | Đọc Google Sheet và vẽ bảng xếp hạng, tự tải lại mỗi 15 giây |
-| `assets/img/` | Banner và ảnh xe JetRacer |
+| `assets/img/` | Backdrop sân khấu (`backdrop-*.webp`, nền hero trên màn hình rộng) và 2 ảnh cắt từ backdrop cho điện thoại (`hero-title.webp`, `hero-car.webp`) |
 
 ## Bảng xếp hạng trực tiếp
 

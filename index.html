@@ -32,27 +32,27 @@
 </header>
 
 <main id="top">
+  <!-- Màn hình rộng: cả backdrop sân khấu làm nền, thông tin nằm ở khoảng trống góc dưới trái.
+       Màn hình hẹp: xếp dọc tiêu đề → thông tin → xe (2 ảnh cắt từ cùng backdrop). -->
   <section class="hero">
-    <div class="container hero-brand">
-      <img class="hero-logo" src="assets/img/logo.webp" width="790" height="443"
-           alt="FPT University, FPTU 20 năm, AIoT Research Pioneer Club – Jetson AI Racer Challenge Fall 2026">
-    </div>
-    <div class="container hero-body">
-      <div>
+    <div class="hero-stage">
+      <p class="visually-hidden">Jetson AI Racer Challenge – Fall 2026 · FPT University · AIoT Research Pioneer Club</p>
+      <img class="hero-title" src="assets/img/hero-title.webp" width="1100" height="553" loading="lazy" alt="">
+      <div class="hero-info">
         <p class="tag">VÒNG LOẠI</p>
         <h1>SPEED TRACK</h1>
         <p class="hero-date">Chủ Nhật · 29/11/2026</p>
         <p class="hero-lead"><b>14 đội</b> thi đấu trên sa bàn với 2 vòng tính điểm: cùng chiều và ngược chiều kim đồng hồ.</p>
         <div class="hero-actions">
-          <a class="btn" href="#bang-xep-hang">Xem bảng xếp hạng trực tiếp</a>
+          <a class="btn" href="#bang-xep-hang"><span>Xem bảng xếp hạng<span class="hide-sm"> trực tiếp</span></span></a>
           <a class="btn btn-ghost" href="#lich-thi">Lịch thi</a>
         </div>
       </div>
-      <img class="hero-car" src="assets/img/jetracer.webp" width="1150" height="834"
+      <img class="hero-car" src="assets/img/hero-car.webp" width="900" height="754" loading="lazy"
            alt="Xe đua JetRacer lao ra từ khung lục giác">
     </div>
-    <div class="checker" aria-hidden="true"></div>
   </section>
+  <div class="checker" aria-hidden="true"></div>
 
   <section id="bang-xep-hang" class="board-section">
     <div class="container">

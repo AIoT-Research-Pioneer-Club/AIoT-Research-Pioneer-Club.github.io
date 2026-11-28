@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetson AI Racer Challenge – Fall 2026 · Bảng xếp hạng Speed Track</title>
+<meta name="description" content="Cuộc thi Jetson AI Racer Challenge – Fall 2026, FPT University. Bảng xếp hạng trực tiếp Vòng loại Speed Track ngày 29/11/2026.">
+<meta property="og:title" content="Jetson AI Racer Challenge – Fall 2026">
+<meta property="og:description" content="Bảng xếp hạng trực tiếp Vòng loại Speed Track, Chủ Nhật 29/11/2026.">
+<meta property="og:image" content="assets/img/banner.jpg">
+<meta name="theme-color" content="#0F0C0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Jetson AI Racer Challenge – về đầu trang">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>JETSON AI RACER<small>AIoT RESEARCH PIONEER CLUB</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="nav-live" href="#bang-xep-hang">Bảng xếp hạng</a>
+      <a href="#cach-tinh-diem">Cách tính điểm</a>
+      <a href="#lich-thi">Lịch thi</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img class="hero-banner" src="assets/img/banner.webp" width="1080" height="458"
+         alt="FPT University, FPTU 20 năm, AIoT Research Pioneer Club – Jetson AI Racer Challenge Fall 2026">
+    <div class="container hero-body">
+      <div>
+        <p class="tag">VÒNG LOẠI</p>
+        <h1>SPEED TRACK</h1>
+        <p class="hero-date">Chủ Nhật · 29/11/2026</p>
+        <p class="hero-lead"><b>14 đội</b> thi đấu trên sa bàn với 2 vòng tính điểm: cùng chiều và ngược chiều kim đồng hồ.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#bang-xep-hang">Xem bảng xếp hạng trực tiếp</a>
+          <a class="btn btn-ghost" href="#lich-thi">Lịch thi</a>
+        </div>
+      </div>
+      <img class="hero-car" src="assets/img/jetracer.webp" width="1150" height="834"
+           alt="Xe đua JetRacer lao ra từ khung lục giác">
+    </div>
+    <div class="checker" aria-hidden="true"></div>
+  </section>
+
+  <section id="bang-xep-hang" class="board-section">
+    <div class="container">
+      <p class="section-kicker">TRỰC TIẾP</p>
+      <h2 class="section-title">Bảng xếp hạng Speed Track</h2>
+      <p class="section-lead">Kết quả lấy từ bảng tính điểm của Ban Tổ chức và tự cập nhật sau mỗi 15 giây. Điểm chỉ được ghi nhận khi phiếu chấm đã có chữ ký.</p>
+
+      <div class="board-status" role="status" aria-live="polite">
+        <span class="live" id="live"><span class="live-dot" aria-hidden="true"></span><span id="live-label">LIVE</span></span>
+        <span class="status-item">Đã có điểm: <b id="count-done">–</b>/<b id="count-total">–</b> đội</span>
+        <span class="status-item">Cập nhật lúc: <b id="updated-at">–</b></span>
+        <span class="status-spacer"></span>
+        <button class="btn btn-ghost btn-small" id="refresh" type="button">Tải lại</button>
+      </div>
+
+      <div class="notice" id="notice" hidden></div>
+
+      <div class="podium" id="podium" aria-label="Top 3"></div>
+
+      <div class="table-wrap">
+        <table class="board" aria-describedby="board-foot">
+          <thead>
+            <tr>
+              <th rowspan="2" scope="col">Hạng</th>
+              <th rowspan="2" scope="col" style="text-align:left">Đội</th>
+              <th rowspan="2" scope="col">Điểm A<span class="sub">/20</span></th>
+              <th colspan="2" scope="colgroup" class="group">VÒNG 1 (CÙNG CHIỀU)</th>
+              <th colspan="2" scope="colgroup" class="group">VÒNG 2 (NGƯỢC CHIỀU)</th>
+              <th rowspan="2" scope="col">Tổng T<span class="sub">giây</span></th>
+              <th rowspan="2" scope="col">Điểm B<span class="sub">/80</span></th>
+              <th rowspan="2" scope="col">Trừ C</th>
+              <th rowspan="2" scope="col" class="col-score">ĐIỂM<span class="sub">/100</span></th>
+            </tr>
+            <tr>
+              <th scope="col">Thời gian</th><th scope="col">Chạm vạch</th>
+              <th scope="col">Thời gian</th><th scope="col">Chạm vạch</th>
+            </tr>
+          </thead>
+          <tbody id="board-body">
+            <tr><td colspan="12">Đang tải dữ liệu…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="board-foot" id="board-foot">DNF: lượt không hoàn thành, được tính bằng thời gian tối đa. Bằng điểm thì xét lần lượt: tổng thời gian nhỏ hơn, ít chạm vạch hơn, ít lần xuất phát lại hơn.</p>
+    </div>
+  </section>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <section id="cach-tinh-diem">
+    <div class="container">
+      <p class="section-kicker">THỂ THỨC</p>
+      <h2 class="section-title">Cách tính điểm</h2>
+      <p class="section-lead">Mỗi đội có 3 lượt chạy: vòng 1 cùng chiều kim đồng hồ, vòng 2 ngược chiều kim đồng hồ và vòng 3 dự bị. Điểm đội thi tính trên thang 100.</p>
+      <div class="score-grid">
+        <article class="score-card">
+          <h3><span class="bar" aria-hidden="true"></span>A · Kết nối thiết bị</h3>
+          <p class="pts">0 – 20 điểm</p>
+          <ul>
+            <li>Khởi động và truy cập được Jetson</li>
+            <li>Điều khiển được động cơ và bánh lái</li>
+            <li>Camera hoạt động</li>
+            <li>Chạy được chương trình trên đường đua</li>
+          </ul>
+          <p class="slot-note">Mỗi tiêu chí <b data-param="perCriterion">5</b> điểm. Hai tiêu chí đầu là điều kiện để được chạy tính giờ.</p>
+        </article>
+        <article class="score-card">
+          <h3><span class="bar" aria-hidden="true"></span>B · Thời gian</h3>
+          <p class="pts">0 – 80 điểm</p>
+          <ul>
+            <li>T = thời gian vòng 1 + thời gian vòng 2</li>
+            <li>B = 80 × (<span data-param="baseline">360</span> − T) / <span data-param="baseline">360</span></li>
+            <li>Lượt không hoàn thành tính <span data-param="maxLap">180</span> giây</li>
+          </ul>
+        </article>
+        <article class="score-card">
+          <h3><span class="bar" aria-hidden="true"></span>C · Chạm vạch</h3>
+          <p class="pts">Trừ <span data-param="penalty">2</span> điểm/lần</p>
+          <ul>
+            <li>Bánh xe đè lên vạch biên nhưng xe vẫn trong đường đua</li>
+            <li>Chỉ tính trong 2 vòng được tính điểm</li>
+          </ul>
+        </article>
+      </div>
+      <div class="formula">ĐIỂM ĐỘI THI = A + B − C<small>không nhỏ hơn 0 · đội có điểm cao hơn xếp trên</small></div>
+      <div class="rules">
+        <article class="score-card">
+          <h3>Xe ra ngoài vạch</h3>
+          <p style="margin:0">Có ít nhất 2 bánh xe nằm hoàn toàn ngoài vạch biên: xe về vạch xuất phát và chạy lại vòng từ đầu, đồng hồ vẫn chạy tiếp. Xuất phát lại quá 3 lần hoặc quá thời gian tối đa thì lượt đó không hoàn thành.</p>
+        </article>
+        <article class="score-card">
+          <h3>Vòng 3 dự bị</h3>
+          <p style="margin:0">Dùng tối đa 1 lần để thay vòng 1 hoặc vòng 2 bị không hoàn thành, chạy theo chiều của vòng được thay. Kết quả vòng dự bị thay thế hoàn toàn vòng cũ.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lich-thi" class="board-section">
+    <div class="container">
+      <p class="section-kicker">CHỦ NHẬT · 29/11/2026</p>
+      <h2 class="section-title">Lịch thi Vòng loại</h2>
+      <p class="section-lead">Đội có mặt tại khu vực chờ trước giờ ca ít nhất 10 phút, mang theo thẻ sinh viên.</p>
+      <div class="schedule">
+        <div class="slot"><span class="slot-name">Ca 1</span><span class="slot-time">10:00 – 11:00</span>
+          <div class="slot-teams"><span class="chip"><span class="code">JR01</span>Dekisugi</span><span class="chip"><span class="code">JR02</span>Phở Bò Tái Nạm 2 Quẩy</span><span class="chip"><span class="code">JR03</span>banhmichampatesong</span></div></div>
+        <div class="slot"><span class="slot-name">Ca 2</span><span class="slot-time">11:05 – 12:05</span>
+          <div class="slot-teams"><span class="chip"><span class="code">JR04</span>Steel Ball Run</span><span class="chip"><span class="code">JR05</span>King of Racer</span><span class="chip"><span class="code">JR06</span>NitroBandits</span></div></div>
+        <div class="slot break"><span class="slot-name">Nghỉ trưa</span><span class="slot-time">12:05 – 12:50</span><span></span></div>
+        <div class="slot"><span class="slot-name">Ca 3</span><span class="slot-time">12:50 – 13:50</span>
+          <div class="slot-teams"><span class="chip"><span class="code">JR07</span>NewEraPTL</span><span class="chip"><span class="code">JR09</span>UnlimitedQuota</span><span class="chip"><span class="code">JR10</span>LLM</span></div></div>
+        <div class="slot"><span class="slot-name">Ca 4</span><span class="slot-time">13:55 – 14:55</span>
+          <div class="slot-teams"><span class="chip"><span class="code">JR11</span>KTV</span><span class="chip"><span class="code">JR12</span>Triple Chickens</span><span class="chip"><span class="code">JR15</span>Cheemsity</span></div></div>
+        <div class="slot"><span class="slot-name">Ca 5</span><span class="slot-time">15:00 – 16:00</span>
+          <div class="slot-teams"><span class="chip"><span class="code">JR16</span>Tây Ban Nha</span><span class="chip"><span class="code">JR17</span>Formula 1</span></div></div>
+      </div>
+      <p class="slot-note">16:00: Thư ký chốt điểm, đối soát phiếu chấm có chữ ký và công bố kết quả Speed Track.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="lien-he">
+  <div class="container">
+    <div>
+      <p class="footer-title">JETSON AI RACER CHALLENGE · FALL 2026</p>
+      <p>AIoT Research Pioneer Club · FPT University</p>
+    </div>
+    <div>
+      <p>Liên hệ: <a href="mailto:farpc.fpt@gmail.com">farpc.fpt@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/leaderboard.js"></script>
+</body>
+</html>

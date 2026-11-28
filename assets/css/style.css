@@ -36,7 +36,7 @@ a { color: var(--accent-hi); }
 a:hover { color: #FF8A8D; }
 :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 3px; }
 
-.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -72,10 +72,14 @@ a:hover { color: #FF8A8D; }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; overflow: hidden;
-  background: radial-gradient(ellipse at 80% 60%, #4A1015 0%, var(--bg) 60%);
+  position: relative; overflow: hidden; padding: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 22%, rgba(210, 31, 38, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse at 80% 75%, #4A1015 0%, var(--bg) 60%);
 }
-.hero-banner { width: 100%; max-width: 1440px; margin: 0 auto; }
+.hero-brand { padding-top: 48px; }
+/* logo gốc rộng 790px: không phóng to quá kích thước thật để tránh vỡ ảnh */
+.hero-logo { width: 100%; max-width: 720px; margin: 0 auto; }
 .hero-body {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center; gap: 32px; padding-top: 24px; padding-bottom: 56px;
@@ -285,10 +289,17 @@ tr.flash { background: rgba(255, 74, 79, 0.22); }
 }
 @media (max-width: 640px) {
   section { padding: 52px 0; }
-  .container { padding: 0 16px; }
+  /* chỉ đổi lề trái/phải, giữ padding trên/dưới của .hero-body */
+  .container { padding-left: 16px; padding-right: 16px; }
   .podium { grid-template-columns: 1fr; }
   .podium-card.p1, .podium-card.p2, .podium-card.p3 { order: 0; padding-top: 20px; }
-  .nav a { padding: 10px; font-size: 14px; }
+  /* menu gọn 1 hàng, header không dính để khỏi chiếm màn hình nhỏ */
+  .site-header { position: relative; }
+  .site-header .container { gap: 4px; padding-top: 8px; padding-bottom: 4px; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 16px); margin-left: -8px; gap: 0; scrollbar-width: none; }
+  .nav a { padding: 8px; font-size: 14px; white-space: nowrap; }
+  .hero-brand { padding-top: 28px; }
+  .hero-body { padding-top: 28px; }
   .board td.team { min-width: 150px; }
   .board .col-score {
     position: sticky; right: 0; z-index: 1; background: var(--surface);
